@@ -306,3 +306,23 @@
     background: #2563eb;
     color: white;
 }
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    background: #f1f5f9;
+}
+
+.page-content {
+    padding: 30px;
+}
+
+.page-content h2 {
+    color: #1e293b;
+    margin-bottom: 12px;
+}
