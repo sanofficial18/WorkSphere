@@ -4,6 +4,7 @@ import Login from "./components/Login";
 import Navbar from "./components/navbar";
 import Sidebar from "./components/Sidebar";
 import EmployeeManagement from "./components/EmployeeManagement";
+import Dashboard from "./components/Dashboard";
 import "./App.css";
 
 function App() {
@@ -32,13 +33,9 @@ function App() {
                                 setActivePage("Dashboard");
                             }}
                         />
-
-                        {activePage === "Dashboard" && (
-                            <div className="page-content">
-                                <h2>Welcome to WorkSphere Dashboard!</h2>
-                                <p>Hello, {user.username}!</p>
-                            </div>
-                        )}
+                            {activePage === "Dashboard" && (
+                                <Dashboard />
+                            )}
 
                         {activePage === "Employees" && (
                             user.role === "Admin" ? (

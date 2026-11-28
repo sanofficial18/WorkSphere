@@ -326,3 +326,56 @@
     color: #1e293b;
     margin-bottom: 12px;
 }
+
+.dashboard-content {
+    padding: 30px;
+}
+
+.dashboard-content h2 {
+    color: #1e293b;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.dashboard-content p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.dashboard-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dashboard-card {
+    background: white;
+    width: 240px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-card h3 {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.dashboard-card h1 {
+    color: #2563eb;
+    font-size: 36px;
+    margin-top: 15px;
+}
+
+.recent-employees {
+    margin-top: 35px;
+}
+
+.recent-employees h2 {
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+.recent-employees .employee-table {
+    width: 100%;
+}
