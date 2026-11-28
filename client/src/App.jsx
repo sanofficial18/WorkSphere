@@ -1,10 +1,12 @@
 
 import { useState } from "react";
+import Dashboard from "./components/Dashboard";
 import Login from "./components/Login";
 import Navbar from "./components/navbar";
 import Sidebar from "./components/Sidebar";
 import EmployeeManagement from "./components/EmployeeManagement";
-import Dashboard from "./components/Dashboard";
+import ProjectManagement from "./components/ProjectManagement";
+import TaskManagement from "./components/TaskManagement";
 import "./App.css";
 
 function App() {
@@ -18,9 +20,10 @@ function App() {
             ) : (
                 <div className="app-layout">
 
-                    <Sidebar
+                   <Sidebar
                         activePage={activePage}
                         setActivePage={setActivePage}
+                        userRole={user.role}
                     />
 
                     <main className="main-content">
@@ -29,10 +32,11 @@ function App() {
                             username={user.username}
                             role={user.role}
                             onLogout={() => {
-                                setUser(null);
-                                setActivePage("Dashboard");
-                            }}
-                        />
+                            localStorage.removeItem("token");
+                            setUser(null);
+                            setActivePage("Dashboard");
+                        }}
+                                                />
                             {activePage === "Dashboard" && (
                                 <Dashboard />
                             )}
@@ -48,21 +52,14 @@ function App() {
                             )
                         )}
 
-                        {activePage === "Projects" && (
-                            <div className="page-content">
-                                <h2>Projects</h2>
-                                <p>Projects page coming soon.</p>
-                            </div>
-                        )}
+                      {activePage === "Projects" && (
+                            <ProjectManagement />
+                    )}
 
-                        {activePage === "Tasks" && (
-                            <div className="page-content">
-                                <h2>Tasks</h2>
-                                <p>Tasks page coming soon.</p>
-                            </div>
-                        )}
-
-                        {activePage === "Reports" && (
+                   {activePage === "Tasks" && (
+                        <TaskManagement currentUser={user} userRole={user.role} />                    )}
+                    
+                    {activePage === "Reports" && (
                             <div className="page-content">
                                 <h2>Reports</h2>
                                 <p>Reports page coming soon.</p>

@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 
 function EmployeeManagement() {
     const [employees, setEmployees] = useState([]);
@@ -23,8 +23,8 @@ function EmployeeManagement() {
     // Fetch employees from backend
     async function fetchEmployees() {
         try {
-            const response = await axios.get(
-                "http://localhost:5000/api/employees"
+            const response = await api.get(
+                "/api/employees"
             );
 
             setEmployees(response.data);
@@ -58,14 +58,14 @@ function EmployeeManagement() {
 
         try {
             if (editingId !== null) {
-                await axios.put(
-                    `http://localhost:5000/api/employees/${editingId}`,
+                await api.put(
+                    `/api/employees/${editingId}`,
                     formData
                 );
                     showToast("Employee updated successfully!", "success");
             } else {
-                await axios.post(
-                    "http://localhost:5000/api/employees",
+                await api.post(
+                    "/api/employees",
                     formData
                 );
 
@@ -112,8 +112,8 @@ function EmployeeManagement() {
     }
 
     try {
-        await axios.delete(
-            `http://localhost:5000/api/employees/${id}`
+        await api.delete(
+            `/api/employees/${id}`
         );
 
         showToast("Employee deleted successfully!", "success");

@@ -1,9 +1,9 @@
 
-function Sidebar({ activePage, setActivePage }) {
+function Sidebar({ activePage, setActivePage, userRole }) {
 
     const menuItems = [
         { name: "Dashboard", icon: "📊" },
-        { name: "Employees", icon: "👥" },
+        { name: "Employees", icon: "👥", adminOnly: true },
         { name: "Projects", icon: "📁" },
         { name: "Tasks", icon: "✅" },
         { name: "Reports", icon: "📈" },
@@ -18,7 +18,9 @@ function Sidebar({ activePage, setActivePage }) {
             </h2>
 
             <nav>
-                {menuItems.map((item) => (
+                {menuItems
+                    .filter((item) => !item.adminOnly || userRole === "Admin")
+                    .map((item) => (
                     <button
                         key={item.name}
                         className={

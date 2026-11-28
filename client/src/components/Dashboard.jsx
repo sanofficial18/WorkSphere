@@ -1,22 +1,26 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 
 function Dashboard() {
     const [employeeCount, setEmployeeCount] = useState(0);
     const [projectCount, setProjectCount] = useState(0);
     const [activeProjects, setActiveProjects] = useState(0);
     const [recentEmployees, setRecentEmployees] = useState([]);
+    const [taskCount, setTaskCount] = useState(0);
+    const [todoTasks, setTodoTasks] = useState(0);
+    const [inProgressTasks, setInProgressTasks] = useState(0);
+    const [completedTasks, setCompletedTasks] = useState(0);
 
     useEffect(() => {
         const fetchDashboardData = async () => {
             try {
-                const employeeResponse = await axios.get(
-                    "http://localhost:5000/api/employees"
+                const employeeResponse = await api.get(
+                    "/api/employees"
                 );
 
-                const projectResponse = await axios.get(
-                    "http://localhost:5000/api/projects"
+                const projectResponse = await api.get(
+                    "/api/projects"
                 );
 
                 setEmployeeCount(employeeResponse.data.length);
@@ -34,6 +38,24 @@ function Dashboard() {
 
                 setActiveProjects(activeCount);
 
+                const taskResponse = await api.get("/api/tasks");
+                setTaskCount(taskResponse.data.length);
+
+                const todoCount = taskResponse.data.filter(
+                    (task) => task.status === "To Do"
+                ).length;
+                setTodoTasks(todoCount);
+
+                const inProgressCount = taskResponse.data.filter(
+                    (task) => task.status === "In Progress"
+                ).length;
+                setInProgressTasks(inProgressCount);
+
+                const completedCount = taskResponse.data.filter(
+                    (task) => task.status === "Completed"
+                ).length;
+                setCompletedTasks(completedCount);
+
             } catch (error) {
                 console.error("Dashboard data error:", error);
             }
@@ -49,6 +71,43 @@ function Dashboard() {
             <p>Welcome to your WorkSphere workspace!</p>
 
             <div className="dashboard-stats">
+
+             <div className="dashboard-card">
+                    <h3>Total Employees</h3>
+                    <h1>{employeeCount}</h1>
+                </div>
+
+                <div className="dashboard-card">
+                    <h3>Total Projects</h3>
+                    <h1>{projectCount}</h1>
+                </div>
+        
+                <div className="dashboard-card">
+                    <h3>Active Projects</h3>
+                    <h1>{activeProjects}</h1>
+                </div>
+
+                <div className="dashboard-card">
+                    <h3>Total Tasks</h3>
+                    <h1>{taskCount}</h1>
+                </div>
+
+                <div className="dashboard-card">
+                    <h3>To Do Tasks</h3>
+                    <h1>{todoTasks}</h1>
+                </div>
+
+                <div className="dashboard-card">
+                    <h3>In Progress Tasks</h3>
+                    <h1>{inProgressTasks}</h1>
+                </div>
+
+                <div className="dashboard-card">
+                    <h3>Completed Tasks</h3>
+                    <h1>{completedTasks}</h1>
+                </div>
+
+            </div>
 
             <div className="recent-employees">
             <h2>Recent Employees</h2>
@@ -76,24 +135,9 @@ function Dashboard() {
             </table>
         </div>
 
-                <div className="dashboard-card">
-                    <h3>Total Employees</h3>
-                    <h1>{employeeCount}</h1>
-                </div>
-
-                <div className="dashboard-card">
-                    <h3>Total Projects</h3>
-                    <h1>{projectCount}</h1>
-                </div>
-        
-                <div className="dashboard-card">
-                    <h3>Active Projects</h3>
-                    <h1>{activeProjects}</h1>
-                </div>
 
             </div>
 
-        </div>
     );
 }
 

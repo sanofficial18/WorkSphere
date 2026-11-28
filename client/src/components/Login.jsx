@@ -1,66 +1,72 @@
+
 import { useState } from "react";
+import api from "../api/axios";
 
-function Login({onLogin}){
-    const [username, setUsername] = useState("");
+function Login({ onLogin }) {
+
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    const users = [
-    {
-        username: "Sanghvi",
-        password: "admin123",
-        role: "Admin"
-    },
-    {
-        username: "Rahul",
-        password: "employee123",
-        role: "Employee"
-    }
-];
-
-    function handleLogin(e) {
+    const handleLogin = async (e) => {
         e.preventDefault();
 
-        const loggedInUser = users.find(
-            (item) => item.username === username &&
-                item.password === password
-        );
+        setError("");
+        setLoading(true);
 
-        if (loggedInUser) {
-            //alert("Login successful! Welcome " + loggedInUser.username);
-            onLogin(loggedInUser);
+        try {
+            const response = await api.post("/api/auth/login", {
+                email,
+                password
+            });
 
+            localStorage.setItem("token", response.data.token);
 
-        } else {
-            alert("Invalid username or password");
+            onLogin(response.data.user);
+
+        } catch (error) {
+            setError(
+                error.response?.data?.error ||
+                "Login failed. Please try again."
+            );
+        } finally {
+            setLoading(false);
         }
-    }
+    };
 
-    return(
+    return (
         <div className="login-container">
-            <h1>WorkSphere</h1>
-            <h2>Welcome Back!</h2>
-            <p>Login to your account</p>
+            <form className="login-form" onSubmit={handleLogin}>
+                <h2>WorkSphere</h2>
+                <p>Sign in to your account</p>
 
-            <form onSubmit={handleLogin}>
-                <input 
-                type="text"
-                placeholder="Enter UserName"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                <input
+                    type="email"
+                    placeholder="Email Address"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
                 />
 
                 <input
-                type="password"
-                placeholder="Enter Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
                 />
 
-                <button type="submit">
-                    Login
+                {error && (
+                    <p style={{ color: "red" }}>{error}</p>
+                )}
+
+                <button type="submit" disabled={loading}>
+                    {loading ? "Logging in..." : "Login"}
                 </button>
             </form>
         </div>
     );
 }
+
 export default Login;
